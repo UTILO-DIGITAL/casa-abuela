@@ -1,0 +1,30 @@
+# Pruebas (T0756): pasa las pruebas de Casa Abuela en cada PR y enseña ✅ o ❌.
+# «Aprobar» (en la ficha de la tarea o en la app «Utilo DEV») busca esta acción por su archivo, pruebas.yml, y no fusiona
+# una PR sin su ✅: sin ella, una PR de este repositorio no se podía aprobar desde la plataforma.
+#   - apps-script/probar.js: el Apps Script de la rama con un Google falso;
+#   - dev/probar-servidor.js: el servidor de mentira de DEV (la web con datos inventados).
+name: Pruebas
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apps Script
+        run: node apps-script/probar.js apps-script/Código.js
+      - name: Servidor de DEV
+        run: node dev/probar-servidor.js
