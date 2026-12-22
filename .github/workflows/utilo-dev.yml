@@ -1,5 +1,5 @@
 # Utilo DEV (T0655): la web de cada rama, con datos inventados, en la app «Utilo DEV»
-# (https://utilo-digital.github.io/utilo-web/dev-ramas/). Lo hace la acción «DEV ramas» de utilo-apps; esta solo la llama:
+# (https://dev.utilo.digital/dev-ramas/). Lo hace la acción «DEV ramas» de utilo-apps; esta solo la llama:
 #   - push a main o a una rama T0xxx: sube su web (lo que dice utilo.json · dev);
 #   - PR cerrada o rama borrada: la quita.
 # Necesita el secreto UTILO_DEV_TOKEN (una llave que puede lanzar acciones de utilo-apps). Sin él, no hace nada.

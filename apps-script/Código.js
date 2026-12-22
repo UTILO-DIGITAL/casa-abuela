@@ -2007,7 +2007,7 @@ function ddmm_(iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7); }
  */
 const HOJA_AVISOS = 'MESA_AVISOS';
 const MAX_TOKEN = 4096, MAX_MOVILES = 10;
-const WEB_AVISOS = 'https://utilo-digital.github.io/casa-abuela/';
+const WEB_AVISOS = 'https://utilo.digital/casa-abuela/';
 const FRASE_TURNO_ = { MANANA: 'por la mañana', COMIDA: 'a comer', TARDE: 'por la tarde', CENA: 'a cenar', DORMIR: 'a dormir' };
 
 function hojaAvisos_(ss) { return ss.getSheetByName(HOJA_AVISOS) || crearHoja_(ss, HOJA_AVISOS, ['TOKEN', 'PERSONA_ID', 'CREADO_EN', 'ULTIMO_ENVIO', 'ULTIMO_ERROR']); }
