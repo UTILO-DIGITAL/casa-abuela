@@ -615,7 +615,7 @@ ver('la pista llega con los datos, la clave no', conPista.config.pista === 'Lo q
   ver('avisos: un cambio de hoy y otro de mañana, un solo aviso', aFcm().length === 1 && m.token === 'tok1');
   ver('avisos: «Hoy: Jordi P (con 2 más) viene a cenar.» (con su apodo de ahora)', /^Hoy: .*Jordi P \(con 2 más\) viene a cenar\./.test(m.data.texto));
   ver('avisos: «Mañana: Mercedes viene a comer.»', /\nMañana: .*Mercedes viene a comer\./.test(m.data.texto));
-  ver('avisos: con el título y el enlace a la web', m.data.titulo === 'Casa Abuela' && m.data.enlace === 'https://utilo-digital.github.io/casa-abuela/');
+  ver('avisos: con el título y el enlace a la web', m.data.titulo === 'Casa Abuela' && m.data.enlace === 'https://utilo.digital/casa-abuela/');
   ver('avisos: con permiso de Firebase de la cuenta de servicio', llamadas.some(l => /oauth2/.test(l.url)) && aFcm()[0].o.headers.Authorization === 'Bearer ya29.falso' && /projects\/casa-abuela\//.test(aFcm()[0].url));
   ver('avisos: se apunta cuándo se mandó', hojas.MESA_AVISOS.filas[1][3] === HOY + 'T10:00:00');
   ver('avisos: la segunda vez, sin cambios, nada', R.revisarAvisos() === 'Sin cambios' && aFcm().length === 1);
